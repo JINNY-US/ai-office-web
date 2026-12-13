@@ -369,7 +369,10 @@
       const data = await api(
         "/api/muse-chat/pending?source=" + encodeURIComponent(source) + "&status=all&limit=50"
       );
-      const items = Array.isArray(data.items) ? data.items : [];
+      // 회의 턴은 채팅방에서 보여 주므로 지시 탭에는 1회 질문만 남긴다
+      const items = (Array.isArray(data.items) ? data.items : []).filter(
+        (item) => Number(item.max_turns || 1) === 1
+      );
       renderDesk(items);
       els.deskStamp.textContent = "방금 확인 " + clockText();
       await ackUnseen(items);
@@ -387,6 +390,8 @@
       const data = await api("/api/agent-chat/feed?limit=100");
       const items = Array.isArray(data.items) ? data.items : [];
       renderRoom(items);
+      // 화면에 띄운 답장은 확인 처리한다 (보관 한도 안에서 오래된 항목이 정리되도록)
+      await ackUnseen(items);
     } catch (error) {
       handleError(error);
     } finally {
