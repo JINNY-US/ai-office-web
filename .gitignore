@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# 편집기
+.idea/
+.vscode/
+
+# 로컬 확인용
+*.local.html
