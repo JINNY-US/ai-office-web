@@ -4,8 +4,8 @@
  */
 window.AI_OFFICE_CONFIG = {
   /* ① Google OAuth 웹 클라이언트 ID (예: 1234-abc.apps.googleusercontent.com) */
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "733843814500-r2oom9h8e0j173adlius1ol8s5f5ukc0.apps.googleusercontent.com",
 
   /* ④ Render 릴레이 주소 (예: https://ai-office-relay.onrender.com) */
-  RELAY_BASE_URL: ""
+  RELAY_BASE_URL: "https://jinny-office.onrender.com"
 };
